@@ -3,8 +3,8 @@ Contributors: vanderwijk
 Donate link:  https://www.paypal.me/vanderwijk  
 Tags: widget, content block, block, custom post, shortcode
 Requires at least: 4.6  
-Tested up to: 7.1  
-Stable tag: 3.4.4  
+Tested up to: 7.2  
+Stable tag: 3.4.5  
 License: GPLv2 or later  
 License URI: http://www.gnu.org/licenses/gpl-2.0.html  
 
@@ -133,6 +133,9 @@ Please create a support topic in the forum: http://wordpress.org/support/plugin/
 Creating and supporting this plugin takes up a lot of my free time, therefore I would highly appreciate it if you could take a couple of minutes to [write a review](http://wordpress.org/support/view/plugin-reviews/custom-post-widget).
 
 == Changelog ==
+
+= 3.4.5 =
+WordPress 7.2 compatibility tested and confirmed
 
 = 3.4.4 =
 WordPress 7.1 compatibility tested and confirmed
