@@ -3,14 +3,14 @@
  Plugin Name: Content Blocks (Custom Post Widget)
  Plugin URI: https://vanderwijk.com/wordpress/wordpress-custom-post-widget/?utm_source=wordpress&utm_medium=plugin&utm_campaign=custom_post_widget
  Description: Show the content of a custom post of the type 'content_block' in a widget or with a shortcode.
- Version: 3.4.5
+ Version: 3.4.6
  Author: Johan van der Wijk
  Author URI: https://vanderwijk.nl
  Text Domain: custom-post-widget
  Domain Path: /languages
  License: GPL2
  
- Release notes: WordPress 7.2 compatibility tested and confirmed
+ Release notes: Updated donate link
   
  Copyright 2026 Johan van der Wijk
  
@@ -73,7 +73,7 @@ if ( is_admin() ) {
 		function cpw_plugin_links( $links, $file ) {
 			$base = plugin_basename( __FILE__ );
 			if ( $file == $base ) {
-				$links[] = '<a href="' . esc_url( 'https://wordpress.org/support/plugin/custom-post-widget/reviews/' ) . '" target="_blank">' . esc_html( __( 'Review', 'custom-post-widget' ) ) . ' <span class="dashicons dashicons-thumbs-up"></span></a> | <a href="' . esc_url( 'https://paypal.me/vanderwijk' ) . '">' . esc_html( __( 'Donate', 'custom-post-widget' ) ) . ' <span class="dashicons dashicons-money"></span></a>';
+				$links[] = '<a href="' . esc_url( 'https://wordpress.org/support/plugin/custom-post-widget/reviews/' ) . '" target="_blank">' . esc_html( __( 'Review', 'custom-post-widget' ) ) . ' <span class="dashicons dashicons-thumbs-up"></span></a> | <a href="' . esc_url( 'https://www.paypal.biz/johanvanderwijk' ) . '">' . esc_html( __( 'Donate', 'custom-post-widget' ) ) . ' <span class="dashicons dashicons-money"></span></a>';
 			}
 			return $links;
 		}
