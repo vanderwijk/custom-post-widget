@@ -31,6 +31,8 @@ class Content_Block_Widget extends \Elementor\Widget_Base {
         // Get all content blocks
         $content_blocks = get_posts( [
             'post_type'      => 'content_block',
+            'post_status'    => 'publish',
+            'has_password'   => false,
             'posts_per_page' => -1,
         ] );
 
@@ -58,7 +60,7 @@ class Content_Block_Widget extends \Elementor\Widget_Base {
         $settings = $this->get_settings_for_display();
 
         if ( ! empty( $settings['content_block_id'] ) ) {
-            $post = get_post( $settings['content_block_id'] );
+            $post = cpw_get_renderable_content_block( $settings['content_block_id'] );
             if ( $post ) {
                 // Check if we are in the Elementor editor
                 if ( \Elementor\Plugin::$instance->editor->is_edit_mode() ) {
@@ -70,7 +72,9 @@ class Content_Block_Widget extends \Elementor\Widget_Base {
                     echo $content;
                 }
             } else {
-                echo '<p>' . esc_html__( 'Content block not found.', 'custom-post-widget' ) . '</p>';
+                if ( \Elementor\Plugin::$instance->editor->is_edit_mode() ) {
+                    echo '<p>' . esc_html__( 'Content block not found.', 'custom-post-widget' ) . '</p>';
+                }
             }
         } else {
             echo '<p>' . esc_html__( 'No content block selected.', 'custom-post-widget' ) . '</p>';

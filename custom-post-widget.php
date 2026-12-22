@@ -3,14 +3,14 @@
  Plugin Name: Content Blocks (Custom Post Widget)
  Plugin URI: https://vanderwijk.com/wordpress/wordpress-custom-post-widget/?utm_source=wordpress&utm_medium=plugin&utm_campaign=custom_post_widget
  Description: Show the content of a custom post of the type 'content_block' in a widget or with a shortcode.
- Version: 3.4.6
+ Version: 3.4.7
  Author: Johan van der Wijk
  Author URI: https://vanderwijk.nl
  Text Domain: custom-post-widget
  Domain Path: /languages
  License: GPL2
  
- Release notes: Updated donate link
+ Release notes: Harden content block rendering
   
  Copyright 2026 Johan van der Wijk
  
@@ -107,6 +107,42 @@ if ( is_admin() ) {
 
 }
 
+// Public embedding is limited to published, unprotected Content Blocks.
+function cpw_is_renderable_content_block( $post ) {
+	return $post instanceof WP_Post
+		&& 'content_block' === $post->post_type
+		&& 'publish' === $post->post_status
+		&& '' === $post->post_password;
+}
+
+// Reject invalid or empty IDs before get_post() can fall back to the global post.
+function cpw_normalize_content_block_id( $id ) {
+	if ( ! is_int( $id ) && ! is_string( $id ) ) {
+		return 0;
+	}
+
+	if ( ! preg_match( '/^[0-9]+$/D', (string) $id ) ) {
+		return 0;
+	}
+
+	$post_id = (int) $id;
+	if ( $post_id < 1 || (string) $post_id !== ltrim( (string) $id, '0' ) ) {
+		return 0;
+	}
+
+	return $post_id;
+}
+
+function cpw_get_renderable_content_block( $id ) {
+	$post_id = cpw_normalize_content_block_id( $id );
+	if ( ! $post_id ) {
+		return null;
+	}
+
+	$post = get_post( $post_id );
+	return cpw_is_renderable_content_block( $post ) ? $post : null;
+}
+
 // Register the shortcode
 function cpw_content_block_shortcode( $atts ) {
 	$atts = shortcode_atts( array(
@@ -114,7 +150,7 @@ function cpw_content_block_shortcode( $atts ) {
 	), $atts, 'cpw_content_block' );
 
 	if ( ! empty( $atts['id'] ) ) {
-		$post = get_post( $atts['id'] );
+		$post = cpw_get_renderable_content_block( $atts['id'] );
 		if ( $post ) {
 			$content = apply_filters( 'the_content', $post->post_content );
 			return $content;
@@ -134,6 +170,8 @@ function cpw_vc_content_block_mapping() {
 	// Get all content blocks
 	$content_blocks = get_posts( array(
 		'post_type'      => 'content_block',
+		'post_status'    => 'publish',
+		'has_password'   => false,
 		'posts_per_page' => -1,
 	) );
 

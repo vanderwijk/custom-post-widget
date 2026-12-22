@@ -46,33 +46,39 @@ function custom_post_widget_shortcode ( $atts ) {
 
 	$content = "";
 
-	// Attempt to load a template file
-	if ( $template != '' ) {
-
-		$located = locate_template( $template );
-
-		if ( ! empty( $located ) ) {
-			$template_in_theme_or_parent_theme = (
-				0 === strpos ( realpath ( $located ), realpath ( get_stylesheet_directory() ) ) ||
-				0 === strpos ( realpath ( $located ), realpath ( get_template_directory() ) )
-			);
-
-			if ( $template_in_theme_or_parent_theme ) {
-				require_once( $located );
-			}
-		}
-
-	}
-
-	if ( $id != "" ) {
+	if ( cpw_normalize_content_block_id( $id ) ) {
 		$args = array (
 			'post__in' => array ( $id ),
 			'post_type' => 'content_block',
+			'post_status' => 'publish',
+			'has_password' => false,
 		);
 
 		$content_post = get_posts ( $args );
 
 		foreach ( $content_post as $post ) :
+
+			if ( ! cpw_is_renderable_content_block( $post ) ) {
+				continue;
+			}
+
+			// Attempt to load a template file
+			if ( $template != '' ) {
+
+				$located = locate_template( $template );
+
+				if ( ! empty( $located ) ) {
+					$template_in_theme_or_parent_theme = (
+						0 === strpos ( realpath ( $located ), realpath ( get_stylesheet_directory() ) ) ||
+						0 === strpos ( realpath ( $located ), realpath ( get_template_directory() ) )
+					);
+
+					if ( $template_in_theme_or_parent_theme ) {
+						require_once( $located );
+					}
+				}
+
+			}
 
 			if ( isset( $template_in_theme_or_parent_theme ) && $template_in_theme_or_parent_theme === true ) {
 				// Template-based content
